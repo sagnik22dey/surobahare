@@ -98,18 +98,23 @@ app.include_router(admin_content.router)
 @app.get("/media/{key:path}")
 async def media_proxy(key: str):
     from bucket import _get_client, _BUCKET
+    from fastapi import HTTPException
     client = _get_client()
     try:
         obj = client.get_object(Bucket=_BUCKET, Key=key)
         content_type = obj["ContentType"]
         body = obj["Body"]
-        return StreamingResponse(body, media_type=content_type)
-    except client.exceptions.NoSuchKey:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=404, detail="Media not found")
+        return StreamingResponse(
+            body,
+            media_type=content_type,
+            headers={"Cache-Control": "public, max-age=31536000, immutable"},
+        )
     except Exception:
-        from fastapi import HTTPException
-        raise HTTPException(status_code=404, detail="Media not found")
+        raise HTTPException(
+            status_code=404,
+            detail="Media not found",
+            headers={"Cache-Control": "no-store"},
+        )
 
 
 def get_content():
