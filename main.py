@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import json
 import os
 import logging
@@ -89,6 +90,19 @@ app = FastAPI(title="Sur-O-Bahare Music Academy", lifespan=lifespan)
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
+
+
+def _asset_hash(path: str) -> str:
+    """Return a short content hash for cache-busting static assets."""
+    try:
+        with open(path, "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()[:8]
+    except OSError:
+        return "1"
+
+
+templates.env.globals["style_v"] = _asset_hash("static/css/style.css")
+templates.env.globals["main_js_v"] = _asset_hash("static/js/main.js")
 
 app.include_router(enrollment.router)
 app.include_router(auth.router)

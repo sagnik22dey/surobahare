@@ -76,6 +76,8 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -84,8 +86,13 @@ body {
   color: var(--text);
   line-height: 1.7;
   overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+main {
+  overflow-x: clip;
 }
 
 body.menu-open {
@@ -235,6 +242,7 @@ p {
 .section {
   padding: var(--space-xl) 0;
   position: relative;
+  overflow-x: clip;
 }
 
 .section-tight {
@@ -1041,6 +1049,7 @@ p {
 
 .testimonial-slider-track-container {
   flex: 1;
+  min-width: 0;
   overflow: hidden;
   padding: 0.6rem 0;
 }
@@ -1499,6 +1508,7 @@ p {
   color: var(--on-dark);
   padding-top: var(--space-xl);
   position: relative;
+  overflow-x: clip;
 }
 
 .footer::before {
