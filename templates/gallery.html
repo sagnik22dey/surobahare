@@ -34,14 +34,17 @@ Academy{% endblock %} {% block content %}
     </div>
 
     <div class="gallery-grid">
-      {% set gallery_images = content.get('gallery_page', {}).get('images', []) %}
-      {% if gallery_images %}
-        {% for img in gallery_images %}
-        {% if img.get("visible", True) %}
-        <div class="gallery-item" data-lightbox="{{ img.image_url }}">
-          <img src="{{ img.image_url }}" alt="Sur-O-Bahare gallery photo" loading="lazy">
-        </div>
+      {% set ns = namespace(valid_images=[]) %}
+      {% for img in content.get('gallery_page', {}).get('images', []) %}
+        {% if img.get("visible", True) and (img.get("image_url") or "").strip() %}
+          {% set ns.valid_images = ns.valid_images + [img] %}
         {% endif %}
+      {% endfor %}
+      {% if ns.valid_images %}
+        {% for img in ns.valid_images %}
+        <div class="gallery-item" data-lightbox="{{ img.image_url | trim }}">
+          <img src="{{ img.image_url | trim }}" alt="Sur-O-Bahare gallery photo" loading="lazy">
+        </div>
         {% endfor %}
       {% else %}
         <!-- Placeholder Images -->

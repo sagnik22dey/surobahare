@@ -481,9 +481,10 @@ async def update_gallery_page(data: GalleryPageUpdate, current_admin: AdminUser 
             {
                 "id": item.id or f"img{i+1}", 
                 "visible": item.visible if item.visible is not None else True,
-                "image_url": item.image_url
+                "image_url": item.image_url.strip()
             }
             for i, item in enumerate(data.images)
+            if item.image_url and item.image_url.strip()
         ]
     save_section("gallery_page", gp)
     return {"status": "ok", "section": "gallery_page"}

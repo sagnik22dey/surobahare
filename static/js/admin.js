@@ -1037,6 +1037,9 @@
     window.saveGalleryPage = async function () {
         const btn = document.querySelector('#section-gallery_page .adm-btn-primary');
         if (btn) setSaving(btn, true);
+        const validImages = galleryImagesList
+            .filter(img => img.image_url && img.image_url.trim())
+            .map(img => ({ ...img, image_url: img.image_url.trim() }));
         try {
             await apiPut('/gallery-page', {
                 hero_title_en: document.getElementById('gp_h_title_en').value,
@@ -1047,8 +1050,10 @@
                 story_title_bn: document.getElementById('gp_s_title_bn').value,
                 story_desc_en: document.getElementById('gp_s_desc_en').value,
                 story_desc_bn: document.getElementById('gp_s_desc_bn').value,
-                images: galleryImagesList,
+                images: validImages,
             });
+            galleryImagesList = validImages;
+            renderGalleryImages();
             showToast('Gallery Page saved!', 'success');
         } catch (err) { showToast(err.message, 'error'); }
         if (btn) setSaving(btn, false);
