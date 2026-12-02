@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}Sur-O-Bahare Music Academy{% endblock %}</title>
 
+    {% set site_proto = request.headers.get('x-forwarded-proto', request.url.scheme) %}
+    {% set site_host = request.headers.get('x-forwarded-host', request.headers.get('host', request.url.netloc)) %}
+    {% set site_origin = site_proto ~ '://' ~ site_host %}
+    {% set site_logo_url = site_origin ~ '/static/images/favicon-512x512.png' %}
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/static/images/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/images/favicon-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png" />
+    <link rel="manifest" href="/static/site.webmanifest" />
+    <link rel="canonical" href="{{ site_origin }}{{ request.url.path }}" />
+
     <!-- Google Fonts: Outfit (English) + Hind Siliguri (Bengali) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,6 +27,33 @@
 
     <meta name="description" content="Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children. Nurturing voices, building confidence." />
     <meta name="theme-color" content="#0b1730" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sur-O-Bahare Music Academy" />
+    <meta property="og:title" content="Sur-O-Bahare Music Academy" />
+    <meta property="og:description" content="Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children. Nurturing voices, building confidence." />
+    <meta property="og:url" content="{{ site_origin }}{{ request.url.path }}" />
+    <meta property="og:image" content="{{ site_logo_url }}" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Sur-O-Bahare Music Academy Logo" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sur-O-Bahare Music Academy" />
+    <meta name="twitter:description" content="Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children." />
+    <meta name="twitter:image" content="{{ site_logo_url }}" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "MusicSchool",
+        "name": "Sur-O-Bahare Music Academy",
+        "url": "{{ site_origin }}/",
+        "logo": "{{ site_logo_url }}",
+        "image": "{{ site_logo_url }}",
+        "description": "Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children."
+      }
+    </script>
 
     <!-- Remix Icons CDN -->
     <link
@@ -33,26 +72,36 @@
           <img src="/static/images/suro-bahare-logo.png" alt="Sur-O-Bahare" class="logo-image" />
         </a>
 
-        <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <button
+          type="button"
+          class="hamburger"
+          id="hamburger"
+          aria-label="Toggle menu"
+          aria-expanded="false"
+          aria-controls="nav-links"
+        >
           <span></span><span></span><span></span>
         </button>
 
-        <nav class="nav-links" id="nav-links">
-          <a href="/" data-en="Home" data-bn="হোম">Home</a>
-          <a href="/about" data-en="About" data-bn="পরিচিতি">About</a>
-          <a href="/programs" data-en="Programs" data-bn="প্রোগ্রাম"
+        <div class="nav-overlay" id="nav-overlay" aria-hidden="true"></div>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+          <a href="/" class="{% if request.url.path == '/' %}active{% endif %}" data-en="Home" data-bn="হোম">Home</a>
+          <a href="/about" class="{% if request.url.path == '/about' %}active{% endif %}" data-en="About" data-bn="পরিচিতি">About</a>
+          <a href="/programs" class="{% if request.url.path == '/programs' %}active{% endif %}" data-en="Programs" data-bn="প্রোগ্রাম"
             >Programs</a
           >
-          <a href="/gallery" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
+          <a href="/gallery" class="{% if request.url.path == '/gallery' %}active{% endif %}" data-en="Gallery" data-bn="গ্যালারি">Gallery</a>
           <a
             href="/contact"
-            class="nav-enroll"
+            class="nav-enroll{% if request.url.path == '/contact' %} active{% endif %}"
             data-en="Enroll"
             data-bn="ভর্তি হন"
             >Enroll</a
           >
 
           <button
+            type="button"
             class="lang-toggle"
             id="lang-toggle"
             aria-label="Toggle language"

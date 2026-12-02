@@ -4,7 +4,7 @@ import os
 import logging
 from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
-from fastapi.responses import StreamingResponse, Response
+from fastapi.responses import FileResponse, StreamingResponse, Response
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 from dotenv import load_dotenv
@@ -93,6 +93,18 @@ templates = Jinja2Templates(directory="templates")
 app.include_router(enrollment.router)
 app.include_router(auth.router)
 app.include_router(admin_content.router)
+
+
+@app.get("/favicon.ico", include_in_schema=False)
+async def favicon():
+    """Serve the site favicon icon for browsers and search crawlers."""
+    return FileResponse("static/images/favicon.ico", media_type="image/x-icon")
+
+
+@app.get("/apple-touch-icon.png", include_in_schema=False)
+async def apple_touch_icon():
+    """Serve the Apple Touch Icon at the root path."""
+    return FileResponse("static/images/apple-touch-icon.png", media_type="image/png")
 
 
 @app.get("/media/{key:path}")

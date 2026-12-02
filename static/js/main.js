@@ -49,29 +49,48 @@
     /* ── 2. HAMBURGER MENU ── */
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.getElementById('nav-links');
+    const navOverlay = document.getElementById('nav-overlay');
+
+    function setMenuOpen(isOpen) {
+        if (!hamburger || !navLinks) return;
+        navLinks.classList.toggle('open', isOpen);
+        hamburger.classList.toggle('open', isOpen);
+        if (navOverlay) navOverlay.classList.toggle('open', isOpen);
+        document.body.classList.toggle('menu-open', isOpen);
+        hamburger.setAttribute('aria-expanded', String(isOpen));
+    }
 
     if (hamburger && navLinks) {
-        hamburger.addEventListener('click', () => {
-            const isOpen = navLinks.classList.toggle('open');
-            hamburger.classList.toggle('open', isOpen);
-            hamburger.setAttribute('aria-expanded', isOpen);
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = !navLinks.classList.contains('open');
+            setMenuOpen(isOpen);
         });
 
-        // Close menu when a nav link is clicked
         navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('open');
-                hamburger.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
-            });
+            link.addEventListener('click', () => setMenuOpen(false));
         });
 
-        // Close on outside click
+        if (navOverlay) {
+            navOverlay.addEventListener('click', () => setMenuOpen(false));
+        }
+
         document.addEventListener('click', (e) => {
-            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-                navLinks.classList.remove('open');
-                hamburger.classList.remove('open');
-                hamburger.setAttribute('aria-expanded', 'false');
+            if (navLinks.classList.contains('open') && !hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                setMenuOpen(false);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
+                hamburger.focus();
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 860 && navLinks.classList.contains('open')) {
+                setMenuOpen(false);
             }
         });
     }
