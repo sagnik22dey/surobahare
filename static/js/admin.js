@@ -242,6 +242,7 @@
         populateContactPage();
         populateThankyouPage();
         populateMusicSettings();
+        populateSeoSettings();
     }
 
     /* ─── HERO ─────────────────────────────────────────────── */
@@ -1153,6 +1154,67 @@
             showToast('Audio uploaded!', 'success');
         } catch (err) { showToast(err.message, 'error'); }
     };
+
+    function populateSeoSettings() {
+        const s = content.seo_settings || {};
+        val('seo_site_url', s.site_url || 'https://surobahare.com');
+        val('seo_ga_id', s.ga_measurement_id);
+        val('seo_gsc_code', s.google_site_verification);
+        val('seo_og_image', s.default_og_image);
+        val('seo_keywords', s.keywords || 'Sur-O-Bahare, online vocal music classes India, music classes in Bangalore, kids singing classes Bangalore, Rabindra Sangeet classes online, Hindustani classical vocal training, Samayita Dey');
+        val('seo_instagram_url', s.instagram_url);
+        val('seo_facebook_url', s.facebook_url);
+        val('seo_youtube_url', s.youtube_url);
+        val('seo_home_title', s.home_title || 'Sur-O-Bahare Music Academy — Online Vocal Classes Across India & Offline in Bangalore');
+        val('seo_home_desc', s.home_description || 'Sur-O-Bahare Music Academy by Samayita Dey offers online vocal music classes across India and offline singing classes in Bangalore for kids — Hindustani classical, Rabindra Sangeet, light music & stage coaching.');
+        val('seo_about_title', s.about_title || 'About Samayita Dey — Sur-O-Bahare Music Academy | Bangalore & Online India');
+        val('seo_about_desc', s.about_description || 'Meet Samayita Dey, Vocal Music Mentor & Founder of Sur-O-Bahare Music Academy. Trained in Rabindra Sangeet & Hindustani Classical Music, nurturing young voices online across India and offline in Bangalore.');
+        val('seo_programs_title', s.programs_title || 'Vocal Music Programs — Online Pan-India & Offline Bangalore | Sur-O-Bahare');
+        val('seo_programs_desc', s.programs_description || 'Explore vocal training, summer music camps, classical & light music basics, and stage performance preparation at Sur-O-Bahare Music Academy in Bangalore and online across India.');
+        val('seo_gallery_title', s.gallery_title || 'Student Performances & Gallery — Sur-O-Bahare Music Academy');
+        val('seo_gallery_desc', s.gallery_description || 'Glimpses of singing classes, student recitals, music camps, and stage performances at Sur-O-Bahare Music Academy.');
+        val('seo_contact_title', s.contact_title || 'Enroll Now & Contact — Sur-O-Bahare Music Academy | Bangalore & Online');
+        val('seo_contact_desc', s.contact_description || 'Enroll your child in online vocal music classes across India or offline singing classes in Bangalore. Contact Samayita Dey at Sur-O-Bahare Music Academy via form or WhatsApp.');
+    }
+
+    document.getElementById('seo_og_file')?.addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+            const url = await uploadImage(file);
+            document.getElementById('seo_og_image').value = url;
+            showToast('OG image uploaded!', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+    });
+
+    document.getElementById('seoSettingsSaveBtn')?.addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        setSaving(btn, true);
+        try {
+            await apiPut('/seo-settings', {
+                site_url: document.getElementById('seo_site_url').value,
+                ga_measurement_id: document.getElementById('seo_ga_id').value,
+                google_site_verification: document.getElementById('seo_gsc_code').value,
+                default_og_image: document.getElementById('seo_og_image').value,
+                keywords: document.getElementById('seo_keywords').value,
+                instagram_url: document.getElementById('seo_instagram_url').value,
+                facebook_url: document.getElementById('seo_facebook_url').value,
+                youtube_url: document.getElementById('seo_youtube_url').value,
+                home_title: document.getElementById('seo_home_title').value,
+                home_description: document.getElementById('seo_home_desc').value,
+                about_title: document.getElementById('seo_about_title').value,
+                about_description: document.getElementById('seo_about_desc').value,
+                programs_title: document.getElementById('seo_programs_title').value,
+                programs_description: document.getElementById('seo_programs_desc').value,
+                gallery_title: document.getElementById('seo_gallery_title').value,
+                gallery_description: document.getElementById('seo_gallery_desc').value,
+                contact_title: document.getElementById('seo_contact_title').value,
+                contact_description: document.getElementById('seo_contact_desc').value,
+            });
+            showToast('SEO & Analytics saved!', 'success');
+        } catch (err) { showToast(err.message, 'error'); }
+        setSaving(btn, false);
+    });
 
     /* ═══════════════════════════════════════════════════════════
        INIT

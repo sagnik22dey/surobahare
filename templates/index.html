@@ -1,5 +1,7 @@
-{% extends "base.html" %} {% block title %}Sur-O-Bahare — Nurturing Voices,
-Building Confidence{% endblock %} {% block content %} {% set hero =
+{% extends "base.html" %}
+{% set seo = content.get('seo_settings', {}) or {} %}
+{% block title %}{{ seo.get('home_title') or 'Sur-O-Bahare Music Academy — Online Vocal Classes Across India & Offline in Bangalore' }}{% endblock %}
+{% block content %} {% set hero =
 content.get("hero", {}) %} {% set mentor = content.get("about_snapshot", {}) %}
 {% set programs_data = content.get("programs_teaser", {}) %} {% set approach =
 content.get("teaching_approach", {}) %} {% set testimonials =

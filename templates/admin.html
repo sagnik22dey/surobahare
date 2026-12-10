@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
     <title>Admin Dashboard — Sur-O-Bahare</title>
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -91,6 +92,7 @@
           <a href="#" class="adm-sidebar-link" data-section="contact_info"><i class="ri-contacts-line"></i> Contact Info</a>
           <a href="#" class="adm-sidebar-link" data-section="footer_info"><i class="ri-layout-bottom-line"></i> Footer</a>
           <a href="#" class="adm-sidebar-link" data-section="music_settings"><i class="ri-music-2-line"></i> Music Settings</a>
+          <a href="#" class="adm-sidebar-link" data-section="seo_settings"><i class="ri-line-chart-line"></i> SEO &amp; Analytics</a>
 
           <hr class="adm-divider" style="margin: 0.4rem 0.8rem" />
           <a
@@ -153,6 +155,9 @@
           </button>
           <button class="adm-tab-btn" data-section="music_settings">
             <i class="ri-music-2-line"></i> Music
+          </button>
+          <button class="adm-tab-btn" data-section="seo_settings">
+            <i class="ri-line-chart-line"></i> SEO
           </button>
         </div>
 
@@ -1351,6 +1356,115 @@
             <div class="adm-save-row">
               <button class="adm-btn adm-btn-primary" id="musicSettingsSaveBtn">
                 <i class="ri-save-line"></i> Save Music Settings
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-section" id="section-seo_settings">
+          <div class="adm-section-header">
+            <h2><i class="ri-line-chart-line"></i> SEO &amp; Google Analytics</h2>
+          </div>
+          <div class="adm-section-body">
+            <p class="adm-help">Configure Google Analytics 4, Search Console verification, social profiles, and search metadata for Sur-O-Bahare.</p>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_site_url">Production Site URL</label>
+                <input class="adm-input" id="seo_site_url" placeholder="https://surobahare.com">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_ga_id">Google Analytics 4 Measurement ID</label>
+                <input class="adm-input" id="seo_ga_id" placeholder="G-XXXXXXXXXX">
+              </div>
+            </div>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_gsc_code">Google Search Console Verification Code</label>
+                <input class="adm-input" id="seo_gsc_code" placeholder="Paste the content value from google-site-verification tag">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_og_image">Default Social Share (OG) Image URL</label>
+                <div class="adm-image-url-row">
+                  <input class="adm-input" id="seo_og_image" placeholder="https://... (recommended 1200x630)">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                    <i class="ri-upload-2-line"></i>
+                    <input type="file" accept="image/*" id="seo_og_file" style="display: none">
+                  </label>
+                </div>
+              </div>
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="seo_keywords">Global SEO Keywords</label>
+              <input class="adm-input" id="seo_keywords" placeholder="online vocal music classes India, music classes in Bangalore...">
+            </div>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_instagram_url">Instagram URL</label>
+                <input class="adm-input" id="seo_instagram_url" placeholder="https://instagram.com/...">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_facebook_url">Facebook URL</label>
+                <input class="adm-input" id="seo_facebook_url" placeholder="https://facebook.com/...">
+              </div>
+            </div>
+            <div class="adm-form-group">
+              <label class="adm-label" for="seo_youtube_url">YouTube Channel URL</label>
+              <input class="adm-input" id="seo_youtube_url" placeholder="https://youtube.com/@...">
+            </div>
+            <hr>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_home_title">Home Page Title</label>
+                <input class="adm-input" id="seo_home_title">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_home_desc">Home Page Meta Description</label>
+                <textarea class="adm-input" id="seo_home_desc" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_about_title">About Page Title</label>
+                <input class="adm-input" id="seo_about_title">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_about_desc">About Page Meta Description</label>
+                <textarea class="adm-input" id="seo_about_desc" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_programs_title">Programs Page Title</label>
+                <input class="adm-input" id="seo_programs_title">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_programs_desc">Programs Page Meta Description</label>
+                <textarea class="adm-input" id="seo_programs_desc" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_gallery_title">Gallery Page Title</label>
+                <input class="adm-input" id="seo_gallery_title">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_gallery_desc">Gallery Page Meta Description</label>
+                <textarea class="adm-input" id="seo_gallery_desc" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="adm-grid-2">
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_contact_title">Contact / Enroll Page Title</label>
+                <input class="adm-input" id="seo_contact_title">
+              </div>
+              <div class="adm-form-group">
+                <label class="adm-label" for="seo_contact_desc">Contact / Enroll Page Meta Description</label>
+                <textarea class="adm-input" id="seo_contact_desc" rows="2"></textarea>
+              </div>
+            </div>
+            <div class="adm-save-row">
+              <button class="adm-btn adm-btn-primary" id="seoSettingsSaveBtn">
+                <i class="ri-save-line"></i> Save SEO &amp; Analytics
               </button>
             </div>
           </div>

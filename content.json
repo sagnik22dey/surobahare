@@ -231,8 +231,8 @@
     "phone": "+91 79088 75949",
     "email": "surobahare@gmail.com",
     "address": {
-      "en": "Kolkata, West Bengal",
-      "bn": "কলকাতা, পশ্চিমবঙ্গ"
+      "en": "Bengaluru, Karnataka & Online (Pan-India)",
+      "bn": "বেঙ্গালুরু, কর্ণাটক এবং অনলাইন (সারা ভারত)"
     },
     "whatsapp_number": "917908875949"
   },
@@ -323,5 +323,25 @@
       "bn": "আজই ভর্তি হন"
     },
     "cta_btn_link": "/contact"
+  },
+  "seo_settings": {
+    "site_url": "https://surobahare.com",
+    "ga_measurement_id": "",
+    "google_site_verification": "",
+    "default_og_image": "",
+    "keywords": "Sur-O-Bahare, online vocal music classes India, music classes in Bangalore, kids singing classes Bangalore, Rabindra Sangeet classes online, Hindustani classical vocal training, Samayita Dey",
+    "instagram_url": "",
+    "facebook_url": "",
+    "youtube_url": "",
+    "home_title": "Sur-O-Bahare Music Academy — Online Vocal Classes Across India & Offline in Bangalore",
+    "home_description": "Sur-O-Bahare Music Academy by Samayita Dey offers online vocal music classes across India and offline singing classes in Bangalore for kids — Hindustani classical, Rabindra Sangeet, light music & stage coaching.",
+    "about_title": "About Samayita Dey — Sur-O-Bahare Music Academy | Bangalore & Online India",
+    "about_description": "Meet Samayita Dey, Vocal Music Mentor & Founder of Sur-O-Bahare Music Academy. Trained in Rabindra Sangeet & Hindustani Classical Music, nurturing young voices online across India and offline in Bangalore.",
+    "programs_title": "Vocal Music Programs — Online Pan-India & Offline Bangalore | Sur-O-Bahare",
+    "programs_description": "Explore vocal training, summer music camps, classical & light music basics, and stage performance preparation at Sur-O-Bahare Music Academy in Bangalore and online across India.",
+    "gallery_title": "Student Performances & Gallery — Sur-O-Bahare Music Academy",
+    "gallery_description": "Glimpses of singing classes, student recitals, music camps, and stage performances at Sur-O-Bahare Music Academy.",
+    "contact_title": "Enroll Now & Contact — Sur-O-Bahare Music Academy | Bangalore & Online",
+    "contact_description": "Enroll your child in online vocal music classes across India or offline singing classes in Bangalore. Contact Samayita Dey at Sur-O-Bahare Music Academy via form or WhatsApp."
   }
 }

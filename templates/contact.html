@@ -1,5 +1,26 @@
-{% extends "base.html" %} {% block title %}Enroll / Contact — Sur-O-Bahare Music
-Academy{% endblock %} {% block content %}
+{% extends "base.html" %}
+{% set seo = content.get('seo_settings', {}) or {} %}
+{% set page_title = seo.get('contact_title') or 'Enroll Now & Contact — Sur-O-Bahare Music Academy | Bangalore & Online' %}
+{% set page_desc = seo.get('contact_description') or 'Enroll your child in online vocal music classes across India or offline singing classes in Bangalore. Contact Samayita Dey at Sur-O-Bahare Music Academy via form or WhatsApp.' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta_description %}{{ page_desc }}{% endblock %}
+{% block og_title %}{{ page_title }}{% endblock %}
+{% block og_description %}{{ page_desc }}{% endblock %}
+{% block twitter_title %}{{ page_title }}{% endblock %}
+{% block twitter_description %}{{ page_desc }}{% endblock %}
+{% block schema_extra %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": (seo_runtime.site_origin ~ "/")},
+    {"@type": "ListItem", "position": 2, "name": "Enroll & Contact", "item": (seo_runtime.site_origin ~ "/contact")}
+  ]
+} | tojson }}
+</script>
+{% endblock %}
+{% block content %}
 
 <!-- ===== PAGE HERO ===== -->
 <section class="page-hero">
@@ -163,9 +184,9 @@ Academy{% endblock %} {% block content %}
               id="location"
               name="location"
               required
-              placeholder="Your neighbourhood or area in Kolkata"
-              data-placeholder-en="Your neighbourhood or area in Kolkata"
-              data-placeholder-bn="কলকাতায় আপনার এলাকা বা পাড়া"
+              placeholder="City / area (e.g. Bengaluru or Online)"
+              data-placeholder-en="City / area (e.g. Bengaluru or Online)"
+              data-placeholder-bn="শহর / এলাকা (যেমন বেঙ্গালুরু বা অনলাইন)"
             />
             <span
               class="form-error"
@@ -352,8 +373,8 @@ Academy{% endblock %} {% block content %}
             <i class="ri-map-pin-line"></i>
             <div>
               <strong data-en="Location" data-bn="অবস্থান">Location</strong>
-              <p data-en="{{ content.get('contact_info', {}).get('address', {}).get('en', 'Kolkata, West Bengal') }}" data-bn="{{ content.get('contact_info', {}).get('address', {}).get('bn', 'কলকাতা, পশ্চিমবঙ্গ') }}">
-                {{ content.get('contact_info', {}).get('address', {}).get('en', 'Kolkata, West Bengal') }}
+              <p data-en="{{ content.get('contact_info', {}).get('address', {}).get('en', 'Bengaluru, Karnataka & Online (Pan-India)') }}" data-bn="{{ content.get('contact_info', {}).get('address', {}).get('bn', 'বেঙ্গালুরু, কর্ণাটক এবং অনলাইন (সারা ভারত)') }}">
+                {{ content.get('contact_info', {}).get('address', {}).get('en', 'Bengaluru, Karnataka & Online (Pan-India)') }}
               </p>
             </div>
           </div>

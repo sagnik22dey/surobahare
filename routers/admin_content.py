@@ -554,3 +554,52 @@ async def update_music_settings(data: MusicSettingsUpdate, current_admin: AdminU
     if data.thankyou_music_url is not None: ms["thankyou_music_url"] = data.thankyou_music_url
     save_section("music_settings", ms)
     return {"status": "ok", "section": "music_settings"}
+
+
+class SeoSettingsUpdate(BaseModel):
+    """Payload for updating site-wide SEO and analytics configuration."""
+
+    site_url: Optional[str] = None
+    ga_measurement_id: Optional[str] = None
+    google_site_verification: Optional[str] = None
+    default_og_image: Optional[str] = None
+    keywords: Optional[str] = None
+    instagram_url: Optional[str] = None
+    facebook_url: Optional[str] = None
+    youtube_url: Optional[str] = None
+    home_title: Optional[str] = None
+    home_description: Optional[str] = None
+    about_title: Optional[str] = None
+    about_description: Optional[str] = None
+    programs_title: Optional[str] = None
+    programs_description: Optional[str] = None
+    gallery_title: Optional[str] = None
+    gallery_description: Optional[str] = None
+    contact_title: Optional[str] = None
+    contact_description: Optional[str] = None
+
+
+@router.put("/seo-settings")
+async def update_seo_settings(data: SeoSettingsUpdate, current_admin: AdminUser = Depends(get_current_admin)):
+    """Persist SEO metadata, social URLs, and analytics settings."""
+    content = load_content()
+    seo = content.setdefault("seo_settings", {})
+    url_fields = {"site_url", "instagram_url", "facebook_url", "youtube_url"}
+    for field_name in SeoSettingsUpdate.model_fields:
+        val = getattr(data, field_name)
+        if val is None:
+            continue
+        cleaned = val.strip()
+        if field_name == "site_url" and cleaned:
+            cleaned = _validate_link(cleaned.rstrip("/"), "Site URL")
+        elif field_name == "google_site_verification" and cleaned:
+            match = re.search(r'content\s*=\s*["\']([^"\']+)["\']', cleaned, re.IGNORECASE)
+            if match:
+                cleaned = match.group(1).strip()
+        elif field_name in url_fields and cleaned:
+            cleaned = _validate_link(cleaned, field_name)
+        elif field_name == "default_og_image" and cleaned:
+            cleaned = _validate_link(cleaned, "Default OG image URL")
+        seo[field_name] = cleaned
+    save_section("seo_settings", seo)
+    return {"status": "ok", "section": "seo_settings"}

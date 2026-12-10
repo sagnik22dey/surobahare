@@ -17,8 +17,15 @@
     const langToggle = document.getElementById('lang-toggle');
     const LANG_KEY = 'sob_lang';
 
+    function trackEvent(eventName, params) {
+        if (typeof window.gtag === 'function') {
+            window.gtag('event', eventName, params || {});
+        }
+    }
+
     function applyLang(lang) {
         html.setAttribute('data-lang', lang);
+        html.setAttribute('lang', lang);
         localStorage.setItem(LANG_KEY, lang);
 
         // Swap all elements that have data-en / data-bn
@@ -42,7 +49,9 @@
     if (langToggle) {
         langToggle.addEventListener('click', () => {
             const current = html.getAttribute('data-lang') || 'en';
-            applyLang(current === 'en' ? 'bn' : 'en');
+            const nextLang = current === 'en' ? 'bn' : 'en';
+            applyLang(nextLang);
+            trackEvent('language_switch', { language: nextLang });
         });
     }
 
@@ -156,7 +165,16 @@
                 }
             }
 
-            if (!valid) e.preventDefault();
+            if (!valid) {
+                e.preventDefault();
+            } else {
+                const programEl = document.getElementById('program_interest');
+                const heardEl = document.getElementById('heard_from');
+                trackEvent('enroll_form_submit', {
+                    program_interest: programEl ? programEl.value : '',
+                    heard_from: heardEl ? heardEl.value : ''
+                });
+            }
         });
     }
 
@@ -191,12 +209,14 @@
                 musicToggleBtn.classList.remove('muted');
                 musicIcon.className = 'ri-volume-up-line';
                 localStorage.setItem('sob_music_muted', 'false');
+                trackEvent('music_toggle', { state: 'unmuted' });
             } else {
                 bgAudio.muted = true;
                 bgAudio.pause();
                 musicToggleBtn.classList.add('muted');
                 musicIcon.className = 'ri-volume-mute-line';
                 localStorage.setItem('sob_music_muted', 'true');
+                trackEvent('music_toggle', { state: 'muted' });
             }
         });
     }
@@ -346,6 +366,25 @@
         document.addEventListener('keydown', e => {
             if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
         });
+    }
+
+    document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+        link.addEventListener('click', () => {
+            trackEvent('whatsapp_click', { page_path: window.location.pathname });
+        });
+    });
+
+    document.querySelectorAll('a[href="/contact"], a[href="/contact#contact-info"]').forEach(link => {
+        link.addEventListener('click', () => {
+            trackEvent('enroll_cta_click', {
+                link_text: (link.textContent || '').trim(),
+                page_path: window.location.pathname
+            });
+        });
+    });
+
+    if (document.querySelector('.thankyou-section')) {
+        trackEvent('generate_lead', { page_path: window.location.pathname });
     }
 
 })();

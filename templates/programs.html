@@ -1,5 +1,26 @@
-{% extends "base.html" %} {% block title %}Programs — Sur-O-Bahare Music
-Academy{% endblock %} {% block content %}
+{% extends "base.html" %}
+{% set seo = content.get('seo_settings', {}) or {} %}
+{% set page_title = seo.get('programs_title') or 'Vocal Music Programs — Online Pan-India & Offline Bangalore | Sur-O-Bahare' %}
+{% set page_desc = seo.get('programs_description') or 'Explore vocal training, summer music camps, classical & light music basics, and stage performance preparation at Sur-O-Bahare Music Academy in Bangalore and online across India.' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta_description %}{{ page_desc }}{% endblock %}
+{% block og_title %}{{ page_title }}{% endblock %}
+{% block og_description %}{{ page_desc }}{% endblock %}
+{% block twitter_title %}{{ page_title }}{% endblock %}
+{% block twitter_description %}{{ page_desc }}{% endblock %}
+{% block schema_extra %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": (seo_runtime.site_origin ~ "/")},
+    {"@type": "ListItem", "position": 2, "name": "Programs", "item": (seo_runtime.site_origin ~ "/programs")}
+  ]
+} | tojson }}
+</script>
+{% endblock %}
+{% block content %}
 
 <!-- ===== PAGE HERO ===== -->
 <section class="page-hero">

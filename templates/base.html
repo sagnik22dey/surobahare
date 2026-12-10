@@ -3,21 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}Sur-O-Bahare Music Academy{% endblock %}</title>
+    <title>{% block title %}{{ (content.get('seo_settings', {}) or {}).get('home_title') or 'Sur-O-Bahare Music Academy — Online Vocal Classes India & Offline Bangalore' }}{% endblock %}</title>
 
-    {% set site_proto = request.headers.get('x-forwarded-proto', request.url.scheme) %}
-    {% set site_host = request.headers.get('x-forwarded-host', request.headers.get('host', request.url.netloc)) %}
-    {% set site_origin = site_proto ~ '://' ~ site_host %}
-    {% set site_logo_url = site_origin ~ '/static/images/favicon-512x512.png' %}
+    {% set seo = content.get('seo_settings', {}) or {} %}
+    {% set site_origin = seo_runtime.get('site_origin', 'https://surobahare.com') if seo_runtime is defined else 'https://surobahare.com' %}
+    {% set ga_id = seo_runtime.get('ga_measurement_id', '') if seo_runtime is defined else '' %}
+    {% set gsc_code = seo_runtime.get('google_site_verification', '') if seo_runtime is defined else '' %}
+    {% set og_image_url = seo_runtime.get('og_image', site_origin ~ '/static/images/favicon-512x512.png') if seo_runtime is defined else (site_origin ~ '/static/images/favicon-512x512.png') %}
+    {% set has_custom_og = seo_runtime.get('has_custom_og_image', false) if seo_runtime is defined else false %}
+
+    {% if gsc_code %}
+    <meta name="google-site-verification" content="{{ gsc_code }}" />
+    {% endif %}
+
+    {% if ga_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ ga_id }}');
+    </script>
+    {% endif %}
 
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="48x48" href="/static/images/favicon-48x48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/static/images/favicon-192x192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/static/images/apple-touch-icon.png" />
     <link rel="manifest" href="/static/site.webmanifest" />
-    <link rel="canonical" href="{{ site_origin }}{{ request.url.path }}" />
+    <link rel="canonical" href="{% block canonical_url %}{{ site_origin }}{{ request.url.path }}{% endblock %}" />
+    <link rel="alternate" hreflang="en-IN" href="{{ site_origin }}{{ request.url.path }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ site_origin }}{{ request.url.path }}" />
 
-    <!-- Google Fonts: Outfit (English) + Hind Siliguri (Bengali) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -25,35 +42,40 @@
       rel="stylesheet"
     />
 
-    <meta name="description" content="Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children. Nurturing voices, building confidence." />
+    <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1{% endblock %}" />
+    <meta name="description" content="{% block meta_description %}{{ seo.get('home_description') or 'Sur-O-Bahare Music Academy by Samayita Dey offers online vocal music classes across India and offline singing classes in Bangalore for kids — Hindustani classical, Rabindra Sangeet, light music & stage coaching.' }}{% endblock %}" />
+    <meta name="keywords" content="{% block meta_keywords %}{{ seo.get('keywords') or 'Sur-O-Bahare, online vocal music classes India, music classes in Bangalore, kids singing classes Bangalore, Rabindra Sangeet classes online, Hindustani classical vocal training, Samayita Dey' }}{% endblock %}" />
+    <meta name="author" content="Samayita Dey — Sur-O-Bahare Music Academy" />
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Bengaluru, Karnataka, India" />
     <meta name="theme-color" content="#0b1730" />
 
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:locale:alternate" content="bn_IN" />
     <meta property="og:site_name" content="Sur-O-Bahare Music Academy" />
-    <meta property="og:title" content="Sur-O-Bahare Music Academy" />
-    <meta property="og:description" content="Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children. Nurturing voices, building confidence." />
+    <meta property="og:title" content="{% block og_title %}{{ seo.get('home_title') or 'Sur-O-Bahare Music Academy — Online Vocal Classes India & Offline Bangalore' }}{% endblock %}" />
+    <meta property="og:description" content="{% block og_description %}{{ seo.get('home_description') or 'Sur-O-Bahare Music Academy by Samayita Dey offers online vocal music classes across India and offline singing classes in Bangalore for kids — Hindustani classical, Rabindra Sangeet, light music & stage coaching.' }}{% endblock %}" />
     <meta property="og:url" content="{{ site_origin }}{{ request.url.path }}" />
-    <meta property="og:image" content="{{ site_logo_url }}" />
+    <meta property="og:image" content="{% block og_image %}{{ og_image_url }}{% endblock %}" />
+    {% if not has_custom_og %}
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
-    <meta property="og:image:alt" content="Sur-O-Bahare Music Academy Logo" />
+    {% endif %}
+    <meta property="og:image:alt" content="Sur-O-Bahare Music Academy — Online Vocal Classes India & Offline Bangalore" />
 
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Sur-O-Bahare Music Academy" />
-    <meta name="twitter:description" content="Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children." />
-    <meta name="twitter:image" content="{{ site_logo_url }}" />
+    <meta name="twitter:card" content="{{ 'summary_large_image' if has_custom_og else 'summary' }}" />
+    <meta name="twitter:title" content="{% block twitter_title %}{{ seo.get('home_title') or 'Sur-O-Bahare Music Academy — Online Vocal Classes India & Offline Bangalore' }}{% endblock %}" />
+    <meta name="twitter:description" content="{% block twitter_description %}{{ seo.get('home_description') or 'Sur-O-Bahare Music Academy by Samayita Dey offers online vocal music classes across India and offline singing classes in Bangalore for kids.' }}{% endblock %}" />
+    <meta name="twitter:image" content="{{ og_image_url }}" />
 
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "MusicSchool",
-        "name": "Sur-O-Bahare Music Academy",
-        "url": "{{ site_origin }}/",
-        "logo": "{{ site_logo_url }}",
-        "image": "{{ site_logo_url }}",
-        "description": "Sur-O-Bahare Music Academy in Kolkata — vocal training, classical & light music, and performance coaching for children."
-      }
-    </script>
+    {% if seo_runtime is defined and seo_runtime.get('music_school_schema') %}
+    <script type="application/ld+json">{{ seo_runtime.get('music_school_schema') | tojson }}</script>
+    {% endif %}
+    {% if seo_runtime is defined and seo_runtime.get('website_schema') %}
+    <script type="application/ld+json">{{ seo_runtime.get('website_schema') | tojson }}</script>
+    {% endif %}
+    {% block schema_extra %}{% endblock %}
 
     <!-- Remix Icons CDN -->
     <link
@@ -170,10 +192,23 @@
           </p>
           <p>
             <i class="ri-map-pin-line"></i>
-            <span data-en="{{ content.get('contact_info', {}).get('address', {}).get('en', 'Kolkata, West Bengal') }}" data-bn="{{ content.get('contact_info', {}).get('address', {}).get('bn', 'কলকাতা, পশ্চিমবঙ্গ') }}"
-              >{{ content.get('contact_info', {}).get('address', {}).get('en', 'Kolkata, West Bengal') }}</span
+            <span data-en="{{ content.get('contact_info', {}).get('address', {}).get('en', 'Bengaluru, Karnataka & Online (Pan-India)') }}" data-bn="{{ content.get('contact_info', {}).get('address', {}).get('bn', 'বেঙ্গালুরু, কর্ণাটক এবং অনলাইন (সারা ভারত)') }}"
+              >{{ content.get('contact_info', {}).get('address', {}).get('en', 'Bengaluru, Karnataka & Online (Pan-India)') }}</span
             >
           </p>
+          {% if seo.get('instagram_url') or seo.get('facebook_url') or seo.get('youtube_url') %}
+          <p style="display: flex; gap: 0.75rem; margin-top: 0.75rem; align-items: center;">
+            {% if seo.get('instagram_url') %}
+            <a href="{{ seo.get('instagram_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Instagram" style="color: inherit; font-size: 1.25rem;"><i class="ri-instagram-line"></i></a>
+            {% endif %}
+            {% if seo.get('facebook_url') %}
+            <a href="{{ seo.get('facebook_url') }}" target="_blank" rel="noopener noreferrer" aria-label="Facebook" style="color: inherit; font-size: 1.25rem;"><i class="ri-facebook-circle-line"></i></a>
+            {% endif %}
+            {% if seo.get('youtube_url') %}
+            <a href="{{ seo.get('youtube_url') }}" target="_blank" rel="noopener noreferrer" aria-label="YouTube" style="color: inherit; font-size: 1.25rem;"><i class="ri-youtube-line"></i></a>
+            {% endif %}
+          </p>
+          {% endif %}
         </div>
       </div>
       <div class="footer-bottom">

@@ -1,5 +1,26 @@
-{% extends "base.html" %} {% block title %}Gallery — Sur-O-Bahare Music
-Academy{% endblock %} {% block content %}
+{% extends "base.html" %}
+{% set seo = content.get('seo_settings', {}) or {} %}
+{% set page_title = seo.get('gallery_title') or 'Student Performances & Gallery — Sur-O-Bahare Music Academy' %}
+{% set page_desc = seo.get('gallery_description') or 'Glimpses of singing classes, student recitals, music camps, and stage performances at Sur-O-Bahare Music Academy.' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block meta_description %}{{ page_desc }}{% endblock %}
+{% block og_title %}{{ page_title }}{% endblock %}
+{% block og_description %}{{ page_desc }}{% endblock %}
+{% block twitter_title %}{{ page_title }}{% endblock %}
+{% block twitter_description %}{{ page_desc }}{% endblock %}
+{% block schema_extra %}
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type": "ListItem", "position": 1, "name": "Home", "item": (seo_runtime.site_origin ~ "/")},
+    {"@type": "ListItem", "position": 2, "name": "Gallery", "item": (seo_runtime.site_origin ~ "/gallery")}
+  ]
+} | tojson }}
+</script>
+{% endblock %}
+{% block content %}
 
 <!-- ===== PAGE HERO ===== -->
 <section class="page-hero">
