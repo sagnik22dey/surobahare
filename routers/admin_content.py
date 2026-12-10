@@ -543,17 +543,53 @@ class MusicSettingsUpdate(BaseModel):
 
 @router.put("/music-settings")
 async def update_music_settings(data: MusicSettingsUpdate, current_admin: AdminUser = Depends(get_current_admin)):
+    """Update background music URLs and remove cleared fields from storage."""
     content = load_content()
     ms = content.setdefault("music_settings", {})
-    if data.global_default_url is not None: ms["global_default_url"] = data.global_default_url
-    if data.home_music_url is not None: ms["home_music_url"] = data.home_music_url
-    if data.about_music_url is not None: ms["about_music_url"] = data.about_music_url
-    if data.programs_music_url is not None: ms["programs_music_url"] = data.programs_music_url
-    if data.gallery_music_url is not None: ms["gallery_music_url"] = data.gallery_music_url
-    if data.contact_music_url is not None: ms["contact_music_url"] = data.contact_music_url
-    if data.thankyou_music_url is not None: ms["thankyou_music_url"] = data.thankyou_music_url
+    for field_name in MusicSettingsUpdate.model_fields:
+        value = getattr(data, field_name)
+        if value is None:
+            continue
+        cleaned = value.strip()
+        if cleaned:
+            ms[field_name] = cleaned
+        else:
+            ms.pop(field_name, None)
     save_section("music_settings", ms)
     return {"status": "ok", "section": "music_settings"}
+
+
+@router.delete("/music-settings/{field_name}")
+async def delete_music_setting(
+    field_name: str,
+    current_url: Optional[str] = None,
+    current_admin: AdminUser = Depends(get_current_admin),
+):
+    """Delete a specific background music URL from database and clean up unused media."""
+    if field_name not in MusicSettingsUpdate.model_fields:
+        raise HTTPException(status_code=400, detail="Invalid music setting field")
+    content = load_content()
+    ms = content.setdefault("music_settings", {})
+    removed_url = ms.pop(field_name, "")
+    save_section("music_settings", ms)
+
+    candidate = (current_url or "").strip()
+    if candidate.startswith("/media/") and candidate != removed_url:
+        from bucket import delete_file
+        from storage import extract_urls
+        remaining_urls = extract_urls(load_content(), "/media/")
+        if candidate not in remaining_urls:
+            try:
+                delete_file(candidate)
+            except Exception as exc:
+                print(f"Failed to delete unsaved audio media: {exc}")
+
+    return {
+        "status": "ok",
+        "section": "music_settings",
+        "deleted_field": field_name,
+        "deleted_url": removed_url or candidate,
+    }
 
 
 class SeoSettingsUpdate(BaseModel):

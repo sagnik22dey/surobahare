@@ -1155,6 +1155,34 @@
         } catch (err) { showToast(err.message, 'error'); }
     };
 
+    window.deleteAudioField = function (urlFieldId, fieldName) {
+        const input = document.getElementById(urlFieldId);
+        if (!input) return;
+        const currentUrl = (input.value || '').trim();
+        if (!currentUrl) {
+            showToast('No music URL to delete.', 'warning');
+            return;
+        }
+        confirmAction('Delete this music track from the database and storage?', async () => {
+            try {
+                const res = await fetch(`/admin/music-settings/${encodeURIComponent(fieldName)}?current_url=${encodeURIComponent(currentUrl)}`, {
+                    method: 'DELETE',
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({ detail: 'Delete failed' }));
+                    throw new Error(err.detail || 'Delete failed');
+                }
+                input.value = '';
+                if (content.music_settings) {
+                    delete content.music_settings[fieldName];
+                }
+                showToast('Music deleted!', 'success');
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        });
+    };
+
     function populateSeoSettings() {
         const s = content.seo_settings || {};
         val('seo_site_url', s.site_url || 'https://surobahare.com');

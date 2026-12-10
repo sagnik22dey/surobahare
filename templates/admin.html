@@ -1280,10 +1280,13 @@
               <label class="adm-label">Global Default Music URL</label>
               <div class="adm-image-url-row">
                 <input class="adm-input" id="ms_global_url" placeholder="https://...">
-                <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                   <i class="ri-upload-2-line"></i>
                   <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_global_url')">
                 </label>
+                <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_global_url', 'global_default_url')">
+                  <i class="ri-delete-bin-line"></i>
+                </button>
               </div>
             </div>
             <hr>
@@ -1292,20 +1295,26 @@
                 <label class="adm-label">Home Page Music (Overrides default)</label>
                 <div class="adm-image-url-row">
                   <input class="adm-input" id="ms_home_url" placeholder="Optional...">
-                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                     <i class="ri-upload-2-line"></i>
                     <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_home_url')">
                   </label>
+                  <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_home_url', 'home_music_url')">
+                    <i class="ri-delete-bin-line"></i>
+                  </button>
                 </div>
               </div>
               <div class="adm-form-group">
                 <label class="adm-label">About Page Music</label>
                 <div class="adm-image-url-row">
                   <input class="adm-input" id="ms_about_url" placeholder="Optional...">
-                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                     <i class="ri-upload-2-line"></i>
                     <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_about_url')">
                   </label>
+                  <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_about_url', 'about_music_url')">
+                    <i class="ri-delete-bin-line"></i>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1314,20 +1323,26 @@
                 <label class="adm-label">Programs Page Music</label>
                 <div class="adm-image-url-row">
                   <input class="adm-input" id="ms_programs_url" placeholder="Optional...">
-                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                     <i class="ri-upload-2-line"></i>
                     <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_programs_url')">
                   </label>
+                  <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_programs_url', 'programs_music_url')">
+                    <i class="ri-delete-bin-line"></i>
+                  </button>
                 </div>
               </div>
               <div class="adm-form-group">
                 <label class="adm-label">Gallery Page Music</label>
                 <div class="adm-image-url-row">
                   <input class="adm-input" id="ms_gallery_url" placeholder="Optional...">
-                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                     <i class="ri-upload-2-line"></i>
                     <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_gallery_url')">
                   </label>
+                  <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_gallery_url', 'gallery_music_url')">
+                    <i class="ri-delete-bin-line"></i>
+                  </button>
                 </div>
               </div>
             </div>
@@ -1336,20 +1351,26 @@
                 <label class="adm-label">Contact Page Music</label>
                 <div class="adm-image-url-row">
                   <input class="adm-input" id="ms_contact_url" placeholder="Optional...">
-                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                     <i class="ri-upload-2-line"></i>
                     <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_contact_url')">
                   </label>
+                  <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_contact_url', 'contact_music_url')">
+                    <i class="ri-delete-bin-line"></i>
+                  </button>
                 </div>
               </div>
               <div class="adm-form-group">
                 <label class="adm-label">Thank You Page Music</label>
                 <div class="adm-image-url-row">
                   <input class="adm-input" id="ms_thankyou_url" placeholder="Optional...">
-                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer">
+                  <label class="adm-btn adm-btn-secondary adm-btn-sm" style="cursor: pointer" title="Upload audio">
                     <i class="ri-upload-2-line"></i>
                     <input type="file" accept="audio/*" style="display: none" onchange="uploadAudioField(this, 'ms_thankyou_url')">
                   </label>
+                  <button type="button" class="adm-btn adm-btn-danger adm-btn-sm adm-btn-icon" title="Delete music" onclick="deleteAudioField('ms_thankyou_url', 'thankyou_music_url')">
+                    <i class="ri-delete-bin-line"></i>
+                  </button>
                 </div>
               </div>
             </div>

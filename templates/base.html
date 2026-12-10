@@ -136,8 +136,18 @@
       </div>
     </header>
 
-    <!-- ===== PAGE CONTENT ===== -->
-    <main>{% block content %}{% endblock %}</main>
+    {% set ms = content.get('music_settings', {}) or {} %}
+    {% set page_music_map = {
+      '/': ms.get('home_music_url', ''),
+      '/about': ms.get('about_music_url', ''),
+      '/programs': ms.get('programs_music_url', ''),
+      '/gallery': ms.get('gallery_music_url', ''),
+      '/contact': ms.get('contact_music_url', ''),
+      '/thankyou': ms.get('thankyou_music_url', '')
+    } %}
+    {% set resolved_music_url = (page_music_map.get(request.url.path) or ms.get('global_default_url') or '') | trim %}
+
+    <main id="main-content" data-music-url="{{ resolved_music_url }}">{% block content %}{% endblock %}</main>
 
     <!-- ===== FOOTER ===== -->
     <footer class="footer">
@@ -227,36 +237,10 @@
       </div>
     </footer>
 
-    <!-- ===== AUDIO PLAYER ===== -->
-    {% set ms = content.get('music_settings', {}) %}
-    {% if ms %}
-      {% set url_path = request.url.path %}
-      {% set music_url = '' %}
-      {% if url_path == '/' and ms.get('home_music_url') %}
-        {% set music_url = ms.get('home_music_url') %}
-      {% elif url_path == '/about' and ms.get('about_music_url') %}
-        {% set music_url = ms.get('about_music_url') %}
-      {% elif url_path == '/programs' and ms.get('programs_music_url') %}
-        {% set music_url = ms.get('programs_music_url') %}
-      {% elif url_path == '/gallery' and ms.get('gallery_music_url') %}
-        {% set music_url = ms.get('gallery_music_url') %}
-      {% elif url_path == '/contact' and ms.get('contact_music_url') %}
-        {% set music_url = ms.get('contact_music_url') %}
-      {% elif url_path == '/thankyou' and ms.get('thankyou_music_url') %}
-        {% set music_url = ms.get('thankyou_music_url') %}
-      {% elif ms.get('global_default_url') %}
-        {% set music_url = ms.get('global_default_url') %}
-      {% endif %}
-
-      {% if music_url %}
-      <audio id="bg-audio" loop preload="none">
-        <source src="{{ music_url }}" type="audio/mpeg">
-      </audio>
-      <button id="music-toggle-btn" class="music-toggle-btn" aria-label="Toggle Background Music">
-        <i class="ri-volume-up-line" id="music-icon"></i>
-      </button>
-      {% endif %}
-    {% endif %}
+    <audio id="bg-audio" loop preload="metadata"{% if resolved_music_url %} src="{{ resolved_music_url }}"{% endif %} data-music-url="{{ resolved_music_url }}"></audio>
+    <button id="music-toggle-btn" class="music-toggle-btn" aria-label="Toggle Background Music"{% if not resolved_music_url %} style="display: none;"{% endif %}>
+      <i class="ri-volume-up-line" id="music-icon"></i>
+    </button>
 
     <!-- Main JS -->
     <script src="/static/js/main.js?v={{ main_js_v }}"></script>

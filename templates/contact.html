@@ -426,28 +426,4 @@
   }
 </style>
 
-<script>
-  // Update placeholders on language switch
-  document.addEventListener("DOMContentLoaded", function () {
-    function updatePlaceholders() {
-      const lang = document.documentElement.getAttribute("data-lang") || "en";
-      document.querySelectorAll("[data-placeholder-en]").forEach((el) => {
-        el.placeholder =
-          lang === "bn"
-            ? el.getAttribute("data-placeholder-bn") ||
-              el.getAttribute("data-placeholder-en")
-            : el.getAttribute("data-placeholder-en");
-      });
-    }
-    updatePlaceholders();
-
-    const langToggle = document.getElementById("lang-toggle");
-    if (langToggle) {
-      langToggle.addEventListener("click", () => {
-        setTimeout(updatePlaceholders, 10);
-      });
-    }
-  });
-</script>
-
 {% endblock %}
